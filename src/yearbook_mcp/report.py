@@ -560,6 +560,7 @@ details summary{cursor:pointer;color:var(--text);margin:10px 0}
 JS = """
 (function(){
   var root=document.documentElement;
+  if(location.hash==='#zh'||location.hash==='#en'){root.setAttribute('data-lang',location.hash.slice(1));}
   document.getElementById('lang').addEventListener('click',function(){
     root.setAttribute('data-lang', root.getAttribute('data-lang')==='zh'?'en':'zh');
   });

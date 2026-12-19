@@ -7,6 +7,8 @@ Netflix、Apple 健康，合成一个完整的年度故事，全部在你自己�
 服务器给 AI 助手用（“三月份半夜我都在听什么？”），也可以直接用命令行，最后得到一页可以分享的
 中英双语报告。
 
+**[打开在线示例](https://sytbiu.github.io/yearbook-mcp/#zh)**：一份用虚构样例数据生成的完整报告。
+
 ![报告顶部，使用虚构的样例数据生成](docs/report-en.png)
 
 ## 为什么还要再做一个 “Wrapped”？
@@ -133,6 +135,8 @@ yearbook summary ~/Downloads/exports --year 2026 --tz Asia/Shanghai
 uv sync
 uv run pytest
 uv run yearbook demo --open
+# 重新生成在线示例页：
+uv run yearbook demo -o docs/index.html
 ```
 
 测试覆盖每种格式的手写样例，以及 `yearbook_mcp/samples.py` 生成的一整套逼真但完全虚构的导出数据

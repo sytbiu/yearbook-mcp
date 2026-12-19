@@ -128,6 +128,7 @@ def test_report_is_self_contained_bilingual_and_private(samples, tmp_path):
     # Nothing is loaded from anywhere: no external src/href, and a strict content policy.
     assert not re.search(r'(src|href)="(https?:)?//', html)
     assert "default-src 'none'" in html
+    assert "location.hash==='#zh'" in html  # page.html#zh opens in Chinese
     # Share mode: no device names, profile names, file names or search terms.
     for secret in ("Alex's iPhone", "Alex's Apple Watch", "Kids", "ViewingActivity.csv", "5k training plan"):
         assert secret not in html, secret

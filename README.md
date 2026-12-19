@@ -8,6 +8,8 @@ entirely on your computer. Use it from an AI assistant as an MCP server ("what d
 to after midnight in March?"), or from the command line, and get a page you can share in
 English or Chinese.
 
+**[Open the live demo](https://sytbiu.github.io/yearbook-mcp/)**, a full report made from invented sample data.
+
 ![The top of a report, made from the invented sample data](docs/report-en.png)
 
 ## Why another "Wrapped"?
@@ -151,6 +153,8 @@ ads are left out of everything.
 uv sync
 uv run pytest
 uv run yearbook demo --open
+# Rebuild the live demo page:
+uv run yearbook demo -o docs/index.html
 ```
 
 The tests run against hand-written fixtures for each format and against
