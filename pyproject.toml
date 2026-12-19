@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "yearbook-mcp"
+version = "0.1.0"
+description = "Your year in review from your own data exports (Spotify, YouTube, Google Search, Netflix, Apple Health), combined and made locally. An MCP server and a command-line tool with a bilingual (English / Chinese) shareable report."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "sytbiu" }]
+requires-python = ">=3.10"
+dependencies = [
+  "mcp>=2.3,<3",
+  "defusedxml>=0.7",
+  "tzdata; sys_platform == 'win32'",
+]
+keywords = ["mcp", "model-context-protocol", "year-in-review", "wrapped", "spotify", "youtube", "google-takeout", "netflix", "apple-health", "personal-data"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: End Users/Desktop",
+  "Topic :: Utilities",
+  "Natural Language :: English",
+  "Natural Language :: Chinese (Simplified)",
+]
+
+[project.urls]
+Homepage = "https://github.com/sytbiu/yearbook-mcp"
+Issues = "https://github.com/sytbiu/yearbook-mcp/issues"
+
+[project.scripts]
+yearbook = "yearbook_mcp.cli:main"
+yearbook-mcp = "yearbook_mcp.server:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/yearbook_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
